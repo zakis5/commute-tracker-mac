@@ -1,0 +1,29 @@
+name: CommuteTracker
+options:
+  bundleIdPrefix: com.zaki
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+configFiles:
+  Debug: Secrets.xcconfig
+  Release: Secrets.xcconfig
+
+targets:
+  CommuteTracker:
+    type: application
+    platform: macOS
+    sources:
+      - CommuteTracker/Sources
+    resources:
+      - CommuteTracker/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zaki.CommuteTracker
+        INFOPLIST_FILE: CommuteTracker/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: "NO"
